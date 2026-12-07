@@ -100,15 +100,25 @@ void get_user_input()
     char *end;
     const char *p = input.c_str();
 
-    for (int i = 0; i < 4; i++)
-    {
-        values[i] = strtod(p, &end);
+    values[0] = strtod(p, &end);
+    if (end == p || !isfinite(values[0]))
+        return;
+    p = end;
 
-        if (end == p || !isfinite(values[i]))
-            return;
+    values[1] = strtod(p, &end);
+    if (end == p || !isfinite(values[1]))
+        return;
+    p = end;
 
-        p = end;
-    }
+    values[2] = strtod(p, &end);
+    if (end == p || !isfinite(values[2]))
+        return;
+    p = end;
+
+    values[3] = strtod(p, &end);
+    if (end == p || !isfinite(values[3]))
+        return;
+    p = end;
 
     if (*p != '\0')
         return;
